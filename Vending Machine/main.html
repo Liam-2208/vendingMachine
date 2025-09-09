@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Vending Machine</title>
+
+</head>
+<body>
+  <div class="container">
+    <h2>Vending Machine</h2>
+    <label for="item">Choose an item:</label>
+    <select id="item">
+      <option value="water">Water (£1.00)</option>
+      <option value="Full fat coke">Full Fat Coke (£1.25)</option>
+      <option value="diet coke">Diet Coke (£1.10)</option>
+      <option value="Walkers Crisps">Walkers Crisps (£1.30)</option>
+      <option value="Sensations Crisps">Sensations Crisps (£1.40)</option>
+      <option value="Monster Energy">Monster Energy (£1.85)</option>
+      <option value="Red Bull">Red Bull (£2.15)</option>
+    </select>
+
+    <label for="money">Insert money (£):</label>
+    <input type="number" id="money" step="0.01" min="0">
+
+    <button onclick="handlePurchase()">Buy</button>
+
+    <div id="result"></div>
+  </div>
+
+  <script>
+    const products = {
+      'water': 1,
+      'Full fat coke': 1.25,
+      'diet coke': 1.10,
+      'Walkers Crisps': 1.30,
+      'Sensations Crisps': 1.40,
+      'Monster Energy': 1.85,
+      'Red Bull': 2.15,
+    };
+
+    function vendingMachine(item, money) {
+      if (!products[item]) {
+        return 'Item not available.';
+      }
+
+      const price = products[item];
+      if (money < price) {
+        return `Insufficient funds, this ${item} costs £${price.toFixed(2)}.`;
+      }
+
+      const change = (money - price).toFixed(2);
+      return `Dispensing ${item}... Your change is £${change}.`;
+    }
+
+    function handlePurchase() {
+      const item = document.getElementById('item').value;
+      const money = parseFloat(document.getElementById('money').value);
+      const result = vendingMachine(item, money);
+      document.getElementById('result').textContent = result;
+    }
+  </script>
+</body>
+</html>
